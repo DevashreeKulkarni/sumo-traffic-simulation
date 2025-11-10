@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <!-- Vehicle types -->
+    <vType id="regular" accel="2.6" decel="4.5" sigma="0.5" length="5.0" minGap="2.5" maxSpeed="13.89" guiShape="passenger"/>
+    <vType id="emergency" vClass="emergency" accel="3.0" decel="6.0" sigma="0.2" length="6.0" minGap="1.0" maxSpeed="20.0" guiShape="emergency"/>
+
+    <!-- Balanced mesh-like flows. Each origin sends vehicles to multiple destinations so traffic spreads across the network -->
+
+    <!-- Flows originating at E0 -->
+    <flow id="E0_to_E10" type="regular" begin="0" end="3600" number="90" from="E0" to="E10" />
+    <flow id="E0_to_E11" type="regular" begin="0" end="3600" number="80" from="E0" to="E11" />
+    <flow id="E0_to_E6" type="regular" begin="0" end="3600" number="60" from="E0" to="E6" />
+    <flow id="E0_to_E5" type="regular" begin="0" end="3600" number="60" from="E0" to="E5" />
+
+    <!-- Flows originating at E1 -->
+    <flow id="E1_to_E7" type="regular" begin="0" end="3600" number="85" from="E1" to="E7" />
+    <flow id="E1_to_E8" type="regular" begin="0" end="3600" number="75" from="E1" to="E8" />
+    <flow id="E1_to_E10" type="regular" begin="0" end="3600" number="65" from="E1" to="E10" />
+    <flow id="E1_to_E11" type="regular" begin="0" end="3600" number="60" from="E1" to="E11" />
+
+    <!-- Flows originating at E3 -->
+    <flow id="E3_to_E4" type="regular" begin="0" end="3600" number="80" from="E3" to="E4" />
+    <flow id="E3_to_E5" type="regular" begin="0" end="3600" number="75" from="E3" to="E5" />
+    <flow id="E3_to_E6" type="regular" begin="0" end="3600" number="60" from="E3" to="E6" />
+    <flow id="E3_to_E1" type="regular" begin="0" end="3600" number="55" from="E3" to="E1" />
+
+    <!-- Flows originating at E4 -->
+    <flow id="E4_to_E7" type="regular" begin="0" end="3600" number="85" from="E4" to="E7" />
+    <flow id="E4_to_E9" type="regular" begin="0" end="3600" number="75" from="E4" to="E9" />
+    <flow id="E4_to_E10" type="regular" begin="0" end="3600" number="70" from="E4" to="E10" />
+    <flow id="E4_to_E11" type="regular" begin="0" end="3600" number="60" from="E4" to="E11" />
+
+    <!-- Flows originating at E5 (use incoming edge '-E5') -->
+    <flow id="E5_to_E6" type="regular" begin="0" end="3600" number="80" from="-E5" to="E6" />
+    <flow id="E5_to_E3" type="regular" begin="0" end="3600" number="70" from="-E5" to="E3" />
+    <flow id="E5_to_E0" type="regular" begin="0" end="3600" number="60" from="-E5" to="-E0" />
+    <flow id="E5_to_E1" type="regular" begin="0" end="3600" number="60" from="-E5" to="E1" />
+
+    <!-- Flows originating at E6 (use incoming edge '-E6' so vehicles enter the network correctly) -->
+    <flow id="E6_to_E5" type="regular" begin="0" end="3600" number="80" from="-E6" to="E5" />
+    <flow id="E6_to_E4" type="regular" begin="0" end="3600" number="70" from="-E6" to="E4" />
+    <flow id="E6_to_E10" type="regular" begin="0" end="3600" number="60" from="-E6" to="E10" />
+    <flow id="E6_to_E11" type="regular" begin="0" end="3600" number="60" from="-E6" to="E11" />
+
+    <!-- Flows originating at E7 -->
+    <flow id="E7_to_E1" type="regular" begin="0" end="3600" number="80" from="E7" to="E1" />
+    <flow id="E7_to_E0" type="regular" begin="0" end="3600" number="70" from="E7" to="-E0" />
+    <flow id="E7_to_E9" type="regular" begin="0" end="3600" number="65" from="E7" to="E9" />
+    <flow id="E7_to_E8" type="regular" begin="0" end="3600" number="55" from="E7" to="E8" />
+
+    <!-- Flows originating at E8 -->
+    <flow id="E8_to_E11" type="regular" begin="0" end="3600" number="75" from="-E8" to="E11" />
+    <flow id="E8_to_E10" type="regular" begin="0" end="3600" number="70" from="-E8" to="E10" />
+    <flow id="E8_to_E7" type="regular" begin="0" end="3600" number="60" from="-E8" to="E7" />
+    <flow id="E8_to_E4" type="regular" begin="0" end="3600" number="50" from="-E8" to="E4" />
+
+    <!-- Flows originating at E9 -->
+    <flow id="E9_to_E5" type="regular" begin="0" end="3600" number="75" from="-E9" to="E5" />
+    <flow id="E9_to_E4" type="regular" begin="0" end="3600" number="70" from="-E9" to="E4" />
+    <flow id="E9_to_E1" type="regular" begin="0" end="3600" number="60" from="-E9" to="E1" />
+    <flow id="E9_to_E3" type="regular" begin="0" end="3600" number="50" from="-E9" to="E3" />
+
+    <!-- Flows originating at E10 -->
+    <flow id="E10_to_E0" type="regular" begin="0" end="3600" number="90" from="-E10" to="-E0" />
+    <flow id="E10_to_E7" type="regular" begin="0" end="3600" number="70" from="-E10" to="E7" />
+    <flow id="E10_to_E9" type="regular" begin="0" end="3600" number="60" from="-E10" to="E9" />
+    <flow id="E10_to_E6" type="regular" begin="0" end="3600" number="50" from="-E10" to="E6" />
+
+    <!-- Flows originating at -E11 (adjusted to reachable destinations) -->
+    <flow id="E11_to_E10" type="regular" begin="0" end="3600" number="85" from="-E11" to="E10" />
+    <flow id="E11_to_nE7" type="regular" begin="0" end="3600" number="70" from="-E11" to="-E7" />
+    <flow id="E11_to_nE1" type="regular" begin="0" end="3600" number="60" from="-E11" to="-E1" />
+    <flow id="E11_to_E10b" type="regular" begin="0" end="3600" number="50" from="-E11" to="E10" />
+
+    <!-- (Removed symmetric reverse flows block that contained some invalid OD pairs for this net.) -->
+
+    <!-- Congestion bursts in the middle of the simulation to test dynamics -->
+    <flow id="cong_E0_to_E10" type="regular" begin="1200" end="2400" number="110" from="E0" to="E10" />
+    <flow id="cong_E6_to_E2" type="regular" begin="1200" end="2400" number="100" from="-E6" to="E2" />
+
+    <!-- Emergency scenario preserved -->
+    <trip id="emergency_1" type="emergency" depart="2500" from="E0" to="E10" />
+    <trip id="emergency_2" type="emergency" depart="2600" from="-E6" to="E2" />
+
+</routes>

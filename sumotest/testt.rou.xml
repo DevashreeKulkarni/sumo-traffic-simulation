@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    
+    <!-- Define vehicle types -->
+    <vType id="regular" accel="2.6" decel="4.5" sigma="0.5" length="5.0" minGap="2.5" maxSpeed="13.89" guiShape="passenger"/>
+    
+    <!-- Define flows for continuous traffic -->
+    <!-- Balanced main flows (slightly adjusted) -->
+    
+    <flow id="flow_E0_to_E10" type="regular" begin="0" end="3600" number="260" from="E0" to="E10" via="E1"/>
+    <flow id="flow_E10_to_E0" type="regular" begin="0" end="3600" number="260" from="-E10" to="-E0" via="-E1"/>
+
+    <flow id="flow_E6_to_E2" type="regular" begin="0" end="3600" number="255" from="-E6" to="E2" via="-E3"/>
+    <flow id="flow_E2_to_E6" type="regular" begin="0" end="3600" number="255" from="-E2" to="E6" via="E3"/>
+
+    <flow id="flow_E5_to_E9" type="regular" begin="0" end="3600" number="200" from="-E5" to="E9" via="E4"/>
+    <flow id="flow_E9_to_E5" type="regular" begin="0" end="3600" number="200" from="-E9" to="E5" via="-E4"/>
+    <flow id="flow_E8_to_E11" type="regular" begin="0" end="3600" number="195" from="-E8" to="E11" via="E7"/>
+    <flow id="flow_E11_to_E8" type="regular" begin="0" end="3600" number="195" from="-E11" to="E8" via="-E7"/>
+
+    <!-- Slightly reduced turning movements (reduces internal blocking) -->
+    <flow id="flow_E0_to_E6" type="regular" begin="0" end="3600" number="90" from="E0" to="E6" via="E1 -E7"/>
+    <flow id="flow_E0_to_E11" type="regular" begin="0" end="3600" number="90" from="E0" to="E11" via="E1 E7"/>
+    <flow id="flow_E6_to_E10" type="regular" begin="0" end="3600" number="90" from="-E6" to="E10" via="-E3 E1"/>
+    <flow id="flow_E6_to_E8" type="regular" begin="0" end="3600" number="80" from="-E6" to="E8" via="-E3 E1 -E7"/>
+
+    <flow id="congestion_E0_to_E10" type="regular" begin="1200" end="3000" number="300" from="E0" to="E10" via="E1"/>
+    <flow id="congestion_E6_to_E2" type="regular" begin="1200" end="3000" number="260" from="-E6" to="E2" via="-E3"/>
+
+    <!-- Emergency vehicle scenario -->
+    <vType id="emergency" vClass="emergency" accel="3.0" decel="6.0" sigma="0.2" length="6.0" minGap="1.0" maxSpeed="20.0" guiShape="emergency"/>
+    <trip id="emergency_1" type="emergency" depart="2500" from="E0" to="E10" via="E1"/>
+    <trip id="emergency_2" type="emergency" depart="2600" from="-E6" to="E2" via="-E3"/>
+    
+</routes>
